@@ -1,0 +1,39 @@
+{
+  "PACK_SIZE": 16,
+  "QUANTITIES": [
+    10,
+    15,
+    16
+  ],
+  "SHELVES": [
+    {
+      "AISLE": 1,
+      "CAPACITY": 64
+    },
+    {
+      "AISLE": 2,
+      "CAPACITY": 32
+    }
+  ],
+  "WAREHOUSE": {
+    "STOCK": [
+      10,
+      15,
+      16
+    ],
+    "LOCATIONS": [
+      {
+        "AISLE": 1,
+        "CAPACITY": 64
+      },
+      {
+        "AISLE": 2,
+        "CAPACITY": 32
+      }
+    ],
+    "META": {
+      "BATCH": 25,
+      "RESERVE": 5
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "HTTP_PORT": 80,
+  "SSH_PORT": 22,
+  "PORTS": [
+    80,
+    22,
+    127
+  ],
+  "SERVER": {
+    "ALLOWED_PORTS": [
+      80,
+      22,
+      127
+    ],
+    "LIMITS": {
+      "CONNECTIONS": 64,
+      "RETRIES": 3
+    },
+    "ZONES": [
+      {
+        "NODE": 1
+      },
+      {
+        "NODE": 2
+      }
+    ]
+  }
+}
