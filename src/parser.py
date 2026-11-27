@@ -4,7 +4,7 @@ from lark import Lark, Transformer, UnexpectedInput
 
 from .errors import ConfigError
 from .grammar import GRAMMAR
-from .model import Declaration, MappingValue
+from .model import Declaration, MappingValue, Reference
 
 
 class ConfigTransformer(Transformer):
@@ -30,6 +30,11 @@ class ConfigTransformer(Transformer):
     def entry(self, items: list) -> tuple[str, object]:
         """Create a key-value pair from a dictionary field."""
         return str(items[0]), items[1]
+
+    def reference(self, items: list) -> Reference:
+        """Retain the referenced name until semantic resolution."""
+        name = items[0]
+        return Reference(str(name), name.line, name.column)
 
     def number(self, items: list) -> int:
         """Convert an octal literal to an integer."""

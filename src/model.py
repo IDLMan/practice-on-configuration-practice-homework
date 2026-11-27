@@ -18,3 +18,12 @@ class MappingValue:
     """Keep dictionary entries until duplicate names are checked."""
 
     entries: tuple[tuple[str, object], ...]
+
+
+@dataclass(frozen=True)
+class Reference:
+    """A constant name used within an expression."""
+
+    name: str
+    line: int
+    column: int
