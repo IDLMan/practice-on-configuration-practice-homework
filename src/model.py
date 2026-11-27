@@ -1,0 +1,13 @@
+"""Structured nodes produced by the configuration parser."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Declaration:
+    """One named constant with source location information."""
+
+    name: str
+    value: object
+    line: int
+    column: int
