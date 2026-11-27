@@ -11,3 +11,10 @@ class Declaration:
     value: object
     line: int
     column: int
+
+
+@dataclass(frozen=True)
+class MappingValue:
+    """Keep dictionary entries until duplicate names are checked."""
+
+    entries: tuple[tuple[str, object], ...]

@@ -4,7 +4,7 @@ from lark import Lark, Transformer, UnexpectedInput
 
 from .errors import ConfigError
 from .grammar import GRAMMAR
-from .model import Declaration
+from .model import Declaration, MappingValue
 
 
 class ConfigTransformer(Transformer):
@@ -23,12 +23,22 @@ class ConfigTransformer(Transformer):
         """Keep nested array entries in order."""
         return list(items)
 
+    def mapping(self, items: list) -> MappingValue:
+        """Keep dictionary entries in their written order."""
+        return MappingValue(tuple(items))
+
+    def entry(self, items: list) -> tuple[str, object]:
+        """Create a key-value pair from a dictionary field."""
+        return str(items[0]), items[1]
+
     def number(self, items: list) -> int:
         """Convert an octal literal to an integer."""
         return int(str(items[0])[2:], 8)
 
 
-_parser = Lark(GRAMMAR, start="start", parser="lalr")
+_parser = Lark(
+    GRAMMAR, start="start", parser="lalr", maybe_placeholders=False
+)
 
 
 def parse_document(source: str) -> list[Declaration]:
