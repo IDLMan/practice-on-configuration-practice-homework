@@ -19,6 +19,10 @@ class ConfigTransformer(Transformer):
         name, value = items
         return Declaration(str(name), value, name.line, name.column)
 
+    def array(self, items: list) -> list:
+        """Keep nested array entries in order."""
+        return list(items)
+
     def number(self, items: list) -> int:
         """Convert an octal literal to an integer."""
         return int(str(items[0])[2:], 8)
