@@ -1,6 +1,7 @@
 """End-to-end tests for standard input, JSON output and failures."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -16,7 +17,9 @@ def run_cli(source: str, output: Path) -> subprocess.CompletedProcess:
     return subprocess.run(
         [sys.executable, "-m", "src.main", "--output", str(output)],
         input=source, text=True, capture_output=True,
-        cwd=ROOT, timeout=10, encoding="utf-8", check=False,
+        cwd=ROOT, timeout=10, encoding="utf-8",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        check=False,
     )
 
 
@@ -64,7 +67,9 @@ class CliTests(unittest.TestCase):
         process = subprocess.run(
             [sys.executable, "-m", "src.main"], input="A=0o1",
             text=True, capture_output=True, cwd=ROOT,
-            timeout=10, encoding="utf-8", check=False,
+            timeout=10, encoding="utf-8",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            check=False,
         )
         self.assertNotEqual(process.returncode, 0)
         self.assertIn("--output", process.stderr)
